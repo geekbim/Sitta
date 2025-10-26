@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SITTA - Sistem Pemesanan Bahan Ajar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>📚 SITTA</h1>
+                <p>Sistem Pemesanan Bahan Ajar</p>
+            </div>
+            <button class="hamburger" id="hamburgerBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav" id="navMenu">
+                <button class="btn-nav active" data-tab="dashboard">Dashboard</button>
+                <button class="btn-nav" data-tab="orders">Pesanan</button>
+                <button class="btn-nav" data-tab="materials">Bahan Ajar</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Tab -->
+        <section id="dashboard" class="tab-content active">
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3>Total Pesanan</h3>
+                        <p class="stat-number" id="totalOrders">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3>Selesai</h3>
+                        <p class="stat-number" id="completedOrders">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-info">
+                        <h3>Pending</h3>
+                        <p class="stat-number" id="pendingOrders">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3>Total Item</h3>
+                        <p class="stat-number" id="totalItems">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <h2>Mulai Pemesanan Baru</h2>
+                <button class="btn btn-primary" id="btnNewOrder">+ Buat Pesanan Baru</button>
+            </div>
+        </section>
+
+        <!-- Orders Tab -->
+        <section id="orders" class="tab-content">
+            <div class="section-header">
+                <h2>Daftar Pesanan</h2>
+                <button class="btn btn-primary" id="btnNewOrder2">+ Pesanan Baru</button>
+            </div>
+
+            <div class="filter-section">
+                <input type="text" id="searchInput" class="search-input" placeholder="Cari pesanan...">
+                <select id="statusFilter" class="filter-select">
+                    <option value="">Semua Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Diproses</option>
+                    <option value="completed">Selesai</option>
+                    <option value="cancelled">Dibatalkan</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>No. Pesanan</th>
+                            <th>Tanggal</th>
+                            <th>Bahan Ajar</th>
+                            <th>Jumlah</th>
+                            <th>Pemesan</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <tr class="empty-row">
+                            <td colspan="7">Belum ada pesanan. Buat pesanan baru untuk memulai.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="orders-mobile-view" id="ordersMobileView"></div>
+        </section>
+
+        <!-- Materials Tab -->
+        <section id="materials" class="tab-content">
+            <div class="section-header">
+                <h2>Daftar Bahan Ajar</h2>
+            </div>
+
+            <div class="materials-grid" id="materialsGrid">
+                <!-- Materials akan ditampilkan di sini -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Form Pesanan -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Buat Pesanan Baru</h2>
+                <button class="btn-close" id="btnCloseModal">&times;</button>
+            </div>
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="orderNumber">No. Pesanan</label>
+                    <input type="text" id="orderNumber" readonly class="form-input">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orderDate">Tanggal Pesanan</label>
+                        <input type="date" id="orderDate" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="requesterName">Nama Pemesan</label>
+                        <input type="text" id="requesterName" class="form-input" placeholder="Masukkan nama" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="requesterEmail">Email</label>
+                        <input type="email" id="requesterEmail" class="form-input" placeholder="email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="requesterPhone">No. Telepon</label>
+                        <input type="tel" id="requesterPhone" class="form-input" placeholder="08xx-xxxx-xxxx" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="materialSelect">Pilih Bahan Ajar</label>
+                    <select id="materialSelect" class="form-input" required>
+                        <option value="">-- Pilih Bahan Ajar --</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quantity">Jumlah</label>
+                        <input type="number" id="quantity" class="form-input" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderStatus">Status</label>
+                        <select id="orderStatus" class="form-input" required>
+                            <option value="pending">Pending</option>
+                            <option value="processing">Diproses</option>
+                            <option value="completed">Selesai</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Catatan</label>
+                    <textarea id="notes" class="form-input" rows="3" placeholder="Tambahkan catatan jika diperlukan..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="btnCancelForm">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Pesanan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detail Pesanan -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content modal-detail">
+            <div class="modal-header">
+                <h2>Detail Pesanan</h2>
+                <button class="btn-close" id="btnCloseDetail">&times;</button>
+            </div>
+            <div id="detailContent" class="detail-content">
+                <!-- Detail akan ditampilkan di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Notification -->
+    <div id="alertBox" class="alert-box"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
